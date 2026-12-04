@@ -1,0 +1,11 @@
+{
+  "name": "sumer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BigInt money and a double-entry ledger that cannot lose or duplicate postings",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/money.test.ts test/ledger.test.ts"
+  }
+}
