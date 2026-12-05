@@ -1,5 +1,7 @@
 # sumer
 
+[![CI](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml)
+
 Money as BigInt minor units and a double-entry ledger that cannot lose or duplicate a posting, in ~200 lines of dependency-free TypeScript.
 
 **The failures it prevents:** `0.1 + 0.2` drift, webhook retries double-crediting an account, and journals whose rows do not sum to zero because two concurrent transfers interleaved a read and a write.
@@ -39,4 +41,8 @@ npm test
 
 Coverage: parse/format round-trips across USD/JPY/BHD with a seeded fuzzer, precision beyond 2^53, invalid-input corpus, allocation conservation, unbalanced and empty transactions, key reuse, and 500 concurrent transfers plus a 1000-transaction random journal that must end with `total() === 0n`.
 
-Status: working, tests passing.
+Status: passing — 12 tests on CI ([run history](https://github.com/M-2000-0/sumer/actions)).
+
+---
+
+Part of a ten-repo systems portfolio — [M-2000-0](https://github.com/M-2000-0). MIT licensed.
