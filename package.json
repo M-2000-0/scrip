@@ -1,5 +1,5 @@
 {
-  "name": "sumer",
+  "name": "scrip",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/M-2000-0/sumer.git"
+    "url": "https://github.com/M-2000-0/scrip.git"
   },
   "files": [
     "src"

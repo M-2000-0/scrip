@@ -1,6 +1,6 @@
-# sumer
+# scrip
 
-[![CI](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml)
+[![CI](https://github.com/M-2000-0/scrip/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/scrip/actions/workflows/ci.yml)
 
 TypeScript · ~165 lines of source · no dependencies, Node's built-in test runner
 
@@ -43,7 +43,7 @@ npm test
 
 Coverage: parse/format round-trips across USD/JPY/BHD with a seeded fuzzer, precision beyond 2^53, invalid-input corpus, allocation conservation, unbalanced and empty transactions, key reuse, and 500 concurrent transfers plus a 1000-transaction random journal that must end with `total() === 0n`.
 
-Status: passing — 12 tests on CI ([run history](https://github.com/M-2000-0/sumer/actions)).
+Status: passing — 12 tests on CI ([run history](https://github.com/M-2000-0/scrip/actions)).
 
 ---
 
