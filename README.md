@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/M-2000-0/sumer/actions/workflows/ci.yml)
 
-Money as BigInt minor units and a double-entry ledger that cannot lose or duplicate a posting, in ~200 lines of dependency-free TypeScript.
+TypeScript · ~165 lines of source · no dependencies, Node's built-in test runner
+
+Money as BigInt minor units and a double-entry ledger that cannot lose or duplicate a posting.
 
 **The failures it prevents:** `0.1 + 0.2` drift, webhook retries double-crediting an account, and journals whose rows do not sum to zero because two concurrent transfers interleaved a read and a write.
 
