@@ -1,18 +1,43 @@
 {
   "name": "scrip",
   "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "description": "BigInt money and a double-entry ledger that cannot lose or duplicate postings",
+  "description": "Exact money as BigInt minor units plus a double-entry ledger with zero-sum and idempotency guarantees. No dependencies, no floats.",
+  "keywords": [
+    "money",
+    "currency",
+    "bigint",
+    "decimal",
+    "ledger",
+    "double-entry",
+    "accounting",
+    "finance",
+    "idempotent",
+    "zero-dependencies"
+  ],
   "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./money": {
+      "types": "./src/money.ts",
+      "default": "./src/money.ts"
+    },
+    "./ledger": {
+      "types": "./src/ledger.ts",
+      "default": "./src/ledger.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
   "scripts": {
     "test": "node --test test/money.test.ts test/ledger.test.ts"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/M-2000-0/scrip.git"
-  },
-  "files": [
-    "src"
-  ]
+  }
 }
