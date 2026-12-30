@@ -5,6 +5,14 @@
 Money that is exact, and a ledger that keeps its books. Two small TypeScript
 modules, zero dependencies, run directly by Node.
 
+## Scope (30-second read)
+
+| | |
+|---|---|
+| **Guarantees** | Amounts are represented as signed `bigint` minor units (no float parsing/math). `post()` applies a transaction only when its postings sum to zero, enforces idempotency by key, and serializes mutations through one in-process promise chain so concurrent callers cannot interleave partial state. |
+| **Assumes** | Single-currency ledger (amounts are in the ledger's configured currency/scale). Callers provide stable idempotency keys for at-least-once delivery. Amounts are already expressed in minor units at the currency's declared scale. |
+| **Non-goals** | Not a full general-ledger/accounting system: no FX conversion, tax/rounding policy engine, persistence, cross-process/distributed coordination, append-only audit journal, or multi-currency balancing. Idempotency keys are in-memory for the life of the `Ledger` instance. |
+
 ## Why this exists
 
 I kept meeting the same two bugs in money code.
@@ -92,6 +100,7 @@ allocate(-10n, 3); // [-4n, -3n, -3n]
   persistence, eviction, or cross-process coordination.
 - Amounts are decimal only, and only to the currency's scale. There is no
   interest math, rounding policy, or currency conversion.
+- Single-currency by design: a zero-sum check is only meaningful when every posting is in the same unit/scale.
 
 ## Tests
 
@@ -109,5 +118,7 @@ must land), and a 600-post mix of valid and invalid transactions whose
 per-account balances are checked against the expected sum.
 
 24 tests, all green.
+
+Proof artifacts: [CI runs](https://github.com/M-2000-0/scrip/actions/workflows/ci.yml) · [tests](https://github.com/M-2000-0/scrip/tree/main/test) · [src](https://github.com/M-2000-0/scrip/tree/main/src).
 
 MIT licensed — see [LICENSE](LICENSE).
